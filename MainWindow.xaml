@@ -10,8 +10,7 @@
         <tb:TaskbarIcon x:Name="TrayIcon"
                      IconSource="tray.ico"
                      ToolTipText="ScreenGrab"
-                     MenuActivation="RightClick"
-                     TrayMouseDoubleClick="TrayIcon_DoubleClick">
+                     MenuActivation="RightClick">
             <tb:TaskbarIcon.ContextMenu>
                 <ContextMenu>
                     <MenuItem Header="Capture" Click="Capture_Click"/>
