@@ -36,7 +36,7 @@ DisableProgramGroupPage=yes
 ;PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 OutputBaseFilename=ScreenGrabSetup
-SetupIconFile=C:\ScreenGrab\tray.ico
+SetupIconFile=C:\ScreenGrab\tray2.ico
 SolidCompression=yes
 WizardStyle=modern polar
 

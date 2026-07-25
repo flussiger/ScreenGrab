@@ -16,19 +16,10 @@ namespace ScreenGrab
 {
     public partial class MainWindow : Window
     {
-        private readonly HotkeyService _hotkeyService = new();
 
         public MainWindow()
         {
             InitializeComponent();
-
-            // Handle sofort erzwingen, statt auf SourceInitialized zu warten
-            var handle = new System.Windows.Interop.WindowInteropHelper(this).EnsureHandle();
-
-            _hotkeyService.Register(this, 1, 0x53);
-            _hotkeyService.HotkeyPressed += StartCapture;
-
-            Closed += (s, e) => _hotkeyService.Unregister();
         }
 
         private void Capture_Click(object sender, RoutedEventArgs e)
