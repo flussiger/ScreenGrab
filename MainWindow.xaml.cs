@@ -41,9 +41,14 @@ namespace ScreenGrab
 
         private void StartCapture()
         {
-            var screenshot = ScreenCaptureService.CaptureFullScreen(out var bounds);
+            var screenshot = ScreenCaptureService.CaptureScreen(out var bounds, out var dpiScale);
 
-            var selectionWindow = new SelectionWindow(screenshot, bounds.Left, bounds.Top, bounds.Width, bounds.Height);
+            double left = bounds.Left / dpiScale;
+            double top = bounds.Top / dpiScale;
+            double width = bounds.Width / dpiScale;
+            double height = bounds.Height / dpiScale;
+
+            var selectionWindow = new SelectionWindow(screenshot, left, top, width, height, dpiScale);
 
             selectionWindow.RegionSelected += OnRegionSelected;
             selectionWindow.Show();

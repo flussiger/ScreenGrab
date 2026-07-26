@@ -12,14 +12,16 @@ namespace ScreenGrab.Overlay
         private Point _startPoint;
         private bool _isSelecting;
         private readonly BitmapSource _fullScreenshot;
+        private readonly double _dpiScale;
 
         // Fired when the user finishes selecting a region, passing the cropped bitmap
         public event Action<BitmapSource>? RegionSelected;
 
-        public SelectionWindow(BitmapSource fullScreenshot, double left, double top, double width, double height)
+        public SelectionWindow(BitmapSource fullScreenshot, double left, double top, double width, double height, double dpiScale)
         {
             InitializeComponent();
             _fullScreenshot = fullScreenshot;
+            _dpiScale = dpiScale;
 
             Left = left;
             Top = top;
@@ -65,10 +67,10 @@ namespace ScreenGrab.Overlay
         {
             _isSelecting = false;
 
-            double x = Canvas.GetLeft(SelectionRect);
-            double y = Canvas.GetTop(SelectionRect);
-            double w = SelectionRect.Width;
-            double h = SelectionRect.Height;
+            double x = Canvas.GetLeft(SelectionRect) * _dpiScale;
+            double y = Canvas.GetTop(SelectionRect) * _dpiScale;
+            double w = SelectionRect.Width * _dpiScale;
+            double h = SelectionRect.Height * _dpiScale;
 
             Close();
 
