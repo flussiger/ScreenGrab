@@ -10,7 +10,9 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using ScreenGrab.Overlay;
 using ScreenGrab.Services;
+
 using System;
+using Microsoft.Win32;
 
 namespace ScreenGrab
 {
@@ -22,7 +24,8 @@ namespace ScreenGrab
         {
             InitializeComponent();
 
-            // Handle sofort erzwingen, statt auf SourceInitialized zu warten
+            StartupManager.Register();
+
             var handle = new System.Windows.Interop.WindowInteropHelper(this).EnsureHandle();
 
             _hotkeyService.Register(this, 1, 0x53);
