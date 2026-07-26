@@ -2,7 +2,7 @@
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
-using System.Windows;
+using System.Runtime.InteropServices;
 using System.Windows.Media.Imaging;
 
 
@@ -11,29 +11,42 @@ namespace ScreenGrab.Services;
 public class ScreenCaptureService
 {
 
-	
-	public static BitmapSource CaptureFullScreen(out System.Windows.Rect bounds)
+
+	[DllImport("user32.dll")]
+	private static extern int GetSystemMetrics(int nIndex);
+
+	private const int SM_XVIRTUALSCREEN = 76;
+	private const int SM_YVIRTUALSCREEN = 77;
+	private const int SM_CXVIRTUALSCREEN = 78;
+	private const int SM_CYVIRTUALSCREEN = 79;
+
+
+	public static BitmapSource CaptureScreen(out System.Windows.Rect bounds, out double dpiScale)
 	{
-		int left = (int)SystemParameters.VirtualScreenLeft;
-		int top = (int)SystemParameters.VirtualScreenTop;
+		int left = GetSystemMetrics(SM_XVIRTUALSCREEN);
+		int top = GetSystemMetrics(SM_YVIRTUALSCREEN);
+        int width = GetSystemMetrics(SM_CXVIRTUALSCREEN);
+        int height = GetSystemMetrics(SM_CYVIRTUALSCREEN);
 
-			int width = (int)SystemParameters.VirtualScreenWidth;
-			int height = (int)SystemParameters.VirtualScreenHeight;
+		bounds = new System.Windows.Rect(left, top, width, height);
+
+		using var g = Graphics.FromHwnd(IntPtr.Zero);
+		dpiScale = g.DpiX / 96.0;
+
+		using var bitmap = new Bitmap(width, height);
+
+		using (var area = Graphics.FromImage(bitmap))
+		{
+			area.CopyFromScreen(left, top, 0, 0, bitmap.Size);
+            
+		}
+
+        return ToBitmapSource(bitmap);
+    }
 
 
-			bounds = new System.Windows.Rect(left, top, width, height);
 
-			using var bitmap = new Bitmap(width, height);
-
-			using (var g = Graphics.FromImage(bitmap))
-			{
-				g.CopyFromScreen(left, top, 0, 0, new System.Drawing.Size(width, height), CopyPixelOperation.SourceCopy);
-			}
-
-			return ToBitmapSource(bitmap);
-	}
-
-	private static BitmapSource ToBitmapSource(Bitmap bitmap)
+    private static BitmapSource ToBitmapSource(Bitmap bitmap)
 	{
 		using var memory = new MemoryStream();
 		bitmap.Save(memory, ImageFormat.Png);
