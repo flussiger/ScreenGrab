@@ -10,6 +10,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using ScreenGrab.Overlay;
 using ScreenGrab.Services;
+using ScreenGrab.SettingsPage;
 
 using System;
 using Microsoft.Win32;
@@ -72,6 +73,13 @@ namespace ScreenGrab
         private void About_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show("ScreenGrab v1.0\nDeveloped by flussiger", "About ScreenGrab");
+        }
+
+
+        private void SettingsPage(object sender, RoutedEventArgs e)
+        {
+            var settingWindow = new SettingsWindow();
+            settingWindow.Show();
         }
 
         private void Exit_Click(object sender, RoutedEventArgs e)
