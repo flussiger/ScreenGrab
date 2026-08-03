@@ -18,6 +18,8 @@
                     <MenuItem Header="Exit" Click="Exit_Click"/>
                     <Separator/>
                     <MenuItem Header="About" Click="About_Click"/>
+					<Separator/>
+					<MenuItem Header="Settings" Click="SettingsPage"/>
             </ContextMenu>
             </tb:TaskbarIcon.ContextMenu>
         </tb:TaskbarIcon>
